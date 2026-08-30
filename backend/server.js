@@ -1,16 +1,20 @@
+require("dotenv").config();
 const express = require("express");
 const connectDB = require("./src/config/config");
-require("dotenv").config();
+const expenseRoutes = require("./src/routes/expenseRoutes");
 
 const app = express();
 
 app.use(express.json());
+app.use("/api/expenses", expenseRoutes);
 
 app.get("/", (req, res) => {
     res.json({
         message: "Expense Tracker API"
     });
 });
+
+
 
 const startServer = async () => {
     try {
